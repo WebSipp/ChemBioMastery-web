@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemBio Mastery | Les Privat Kimia & Biologi</title>
+    
+    <!-- Minimal Dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --success: #2ec4b6;
+            --warning: #ff9f1c;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --gradient-accent: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        /* SMOOTH SCROLL UTAMA */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0.5rem 0;
+        }
+        
+        .navbar-nav {
+            align-items: center;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .nav-link.active {
+            color: var(--primary) !important;
+            background: rgba(67, 97, 238, 0.1);
+        }
+        
+        .cta-button {
+            background: var(--gradient-primary);
+            color: white !important;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+            margin-left: 0.5rem;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.35);
+            color: white !important;
+        }
+        
+        .outline-button {
+            background: white;
+            color: var(--primary) !important;
+            border: 2px solid var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .outline-button:hover {
+            transform: translateY(-2px);
+            background: var(--primary);
+            color: white !important;
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.25);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0.05;
+            clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        
+        .hero-content {
+            padding: 4rem 0 3rem;
+        }
+        
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Chemistry Animation Container */
+        .chemistry-container {
+            position: relative;
+            height: 180px;
+            margin: 2rem auto 3rem;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+        }
+        
+        /* Animated Beaker */
+        .beaker-animation {
+            position: relative;
+            width: 100px;
+            height: 150px;
+        }
+        
+        .beaker {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 120px;
+            border: 4px solid var(--primary);
+            border-top: none;
+            border-radius: 0 0 30px 30px;
+            overflow: hidden;
+        }
+        
+        .beaker-liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(to top, #4361ee, #4cc9f0);
+            border-radius: 0 0 26px 26px;
+            animation: liquidWave 4s ease-in-out infinite;
+        }
+        
+        .bubbles {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+        
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: bubbleRise 3s infinite ease-in-out;
+        }
+        
+        .bubble:nth-child(1) {
+            width: 10px;
+            height: 10px;
+            left: 15px;
+            animation-delay: 0s;
+        }
+        
+        .bubble:nth-child(2) {
+            width: 8px;
+            height: 8px;
+            left: 30px;
+            animation-delay: 0.3s;
+        }
+        
+        .bubble:nth-child(3) {
+            width: 6px;
+            height: 6px;
+            left: 45px;
+            animation-delay: 0.6s;
+        }
+        
+        /* Animated Molecule */
+        .molecule-animation {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-top: 30px;
+        }
+        
+        .molecule {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+        }
+        
+        .atom {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: atomFloat 4s infinite ease-in-out;
+        }
+        
+        .atom-1 {
+            width: 24px;
+            height: 24px;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 0s;
+        }
+        
+        .atom-2 {
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            background: var(--accent);
+            animation-delay: 0.2s;
+        }
+        
+        .atom-3 {
+            width: 18px;
+            height: 18px;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7209b7;
+            animation-delay: 0.4s;
+        }
+        
+        .bond {
+            position: absolute;
+            background: rgba(67, 97, 238, 0.3);
+            height: 3px;
+            border-radius: 2px;
+        }
+        
+        .bond-1 {
+            width: 50px;
+            top: 12px;
+            left: 15px;
+            transform: rotate(60deg);
+        }
+        
+        .bond-2 {
+            width: 50px;
+            top: 12px;
+            right: 15px;
+            transform: rotate(-60deg);
+        }
+        
+        .bond-3 {
+            width: 40px;
+            bottom: 30px;
+            left: 20px;
+            transform: rotate(0deg);
+        }
+        
+        /* Test Tube Animation */
+        .testtube-animation {
+            position: relative;
+            width: 80px;
+            height: 150px;
+        }
+        
+        .test-tube {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100px;
+            border: 3px solid var(--primary);
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+        }
+        
+        .chemical-reaction {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, #ff9f1c, #e71d36);
+            border-radius: 0 0 17px 17px;
+            animation: reactionGlow 3s infinite alternate;
+        }
+        
+        .reaction-bubbles {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+        }
+        
+        .reaction-bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            animation: reactionBubble 2s infinite ease-in-out;
+        }
+        
+        .reaction-bubble:nth-child(1) {
+            width: 6px;
+            height: 6px;
+            left: 10px;
+            animation-delay: 0s;
+        }
+        
+        .reaction-bubble:nth-child(2) {
+            width: 8px;
+            height: 8px;
+            left: 20px;
+            animation-delay: 0.2s;
+        }
+        
+        /* Biology Animation Container */
+        .biology-container {
+            position: relative;
+            height: 180px;
+            margin: 2rem auto 3rem;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+        }
+        
+        /* DNA Animation */
+        .dna-animation {
+            position: relative;
+            width: 100px;
+            height: 120px;
+        }
+        
+        .dna-strand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+        }
+        
+        .dna-node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: dnaPulse 2s infinite ease-in-out;
+        }
+        
+        .dna-node:nth-child(1) {
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+        
+        .dna-node:nth-child(2) {
+            top: 0;
+            right: 0;
+            animation-delay: 0.2s;
+        }
+        
+        .dna-node:nth-child(3) {
+            bottom: 0;
+            left: 0;
+            animation-delay: 0.4s;
+        }
+        
+        .dna-node:nth-child(4) {
+            bottom: 0;
+            right: 0;
+            animation-delay: 0.6s;
+        }
+        
+        .dna-connector {
+            position: absolute;
+            background: rgba(46, 196, 182, 0.4);
+            width: 2px;
+            height: 40px;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: dnaTwist 3s infinite linear;
+        }
+        
+        /* Cell Animation */
+        .cell-animation {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-top: 40px;
+        }
+        
+        .cell {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, rgba(46, 196, 182, 0.3) 0%, rgba(46, 196, 182, 0.1) 70%);
+            border-radius: 50%;
+            animation: cellPulse 4s infinite ease-in-out;
+        }
+        
+        .nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+        
+        /* Plant Animation */
+        .plant-animation {
+            position: relative;
+            width: 80px;
+            height: 150px;
+        }
+        
+        .plant-stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 100px;
+            background: var(--success);
+            border-radius: 3px;
+        }
+        
+        .plant-leaf {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: var(--success);
+            border-radius: 50% 0;
+            animation: leafSway 3s infinite ease-in-out;
+        }
+        
+        .leaf-1 {
+            top: 40px;
+            left: 25px;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+        
+        .leaf-2 {
+            top: 60px;
+            right: 25px;
+            transform: rotate(-45deg);
+            animation-delay: 0.5s;
+        }
+        
+        /* Animations */
+        @keyframes liquidWave {
+            0%, 100% { height: 70%; }
+            50% { height: 75%; }
+        }
+        
+        @keyframes bubbleRise {
+            0% { transform: translateY(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-80px); opacity: 0; }
+        }
+        
+        @keyframes atomFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes reactionGlow {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes reactionBubble {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.8; transform: scale(1.2); }
+            100% { transform: translateY(-60px) scale(0.8); opacity: 0; }
+        }
+        
+        @keyframes dnaPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+        
+        @keyframes dnaTwist {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(180deg); }
+        }
+        
+        @keyframes cellPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        @keyframes leafSway {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-5px); }
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 800px;
+            margin: 2.5rem auto 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(67, 97, 238, 0.08);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-text {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Teacher Badge */
+        .teacher-badge {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin: 0 auto 2.5rem;
+            max-width: 500px;
+            border: 2px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Subject Cards */
+        .subject-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(67, 97, 238, 0.08);
+            height: 100%;
+            margin-bottom: 1.5rem;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.12);
+        }
+        
+        /* Highlight effect for teacher section when scrolled to */
+        .teacher-highlight {
+            animation: highlightPulse 2s ease-in-out;
+        }
+        
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(67, 97, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .chemistry-container,
+            .biology-container {
+                height: 150px;
+            }
+            
+            .beaker-animation,
+            .testtube-animation {
+                width: 80px;
+            }
+            
+            .molecule-animation {
+                width: 100px;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.8rem !important;
+                margin: 0.2rem 0;
+            }
+            
+            .cta-button {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+                padding: 0 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+                padding: 0 1rem;
+            }
+            
+            .chemistry-container,
+            .biology-container {
+                height: 130px;
+                margin: 1.5rem auto;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .navbar-nav {
+                padding: 1rem 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content {
+                padding: 3rem 0 2rem;
+            }
+            
+            .chemistry-container,
+            .biology-container {
+                height: 100px;
+                margin: 1rem auto;
+            }
+            
+            .beaker-animation,
+            .testtube-animation {
+                width: 60px;
+                height: 120px;
+            }
+            
+            .molecule-animation {
+                width: 80px;
+                height: 100px;
+            }
+            
+            .subject-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-mortarboard-fill me-2"></i>ChemBio<span style="color: #4361ee;">Mastery</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#teacher">Profil Guru</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#subjects">Mata Pelajaran</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Paket Les</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimoni</a>
+                    </li>
+                    <li class="nav-item mt-lg-0 mt-2">
+                        <a href="#booking" class="btn cta-button">
+                            <i class="bi bi-calendar-check me-2"></i>Daftar Sekarang
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Kuasai Kimia & Biologi dengan Metode <span style="color: #4361ee;">Menyenangkan</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Bimbingan privat eksklusif bersama <strong>Zulfa Nurfadhilla, S.Pd.</strong> yang mengubah pembelajaran kompleks menjadi pengalaman mengasyikkan dan mudah dipahami.
+                </p>
+                
+                <!-- Chemistry Animation -->
+                <div class="chemistry-container">
+                    <div class="beaker-animation">
+                        <div class="beaker">
+                            <div class="beaker-liquid"></div>
+                            <div class="bubbles">
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="molecule-animation">
+                        <div class="molecule">
+                            <div class="atom atom-1"></div>
+                            <div class="atom atom-2"></div>
+                            <div class="atom atom-3"></div>
+                            <div class="bond bond-1"></div>
+                            <div class="bond bond-2"></div>
+                            <div class="bond bond-3"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="testtube-animation">
+                        <div class="test-tube">
+                            <div class="chemical-reaction"></div>
+                            <div class="reaction-bubbles">
+                                <div class="reaction-bubble"></div>
+                                <div class="reaction-bubble"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teacher Badge -->
+                <div class="teacher-badge">
+                    <h5 class="mb-2"><i class="bi bi-award-fill text-warning me-2"></i>Guru Terbaik 2023</h5>
+                    <p class="text-muted mb-0 small">Penghargaan Nasional untuk Inovasi dalam Pengajaran Kimia</p>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-text">Siswa Berhasil</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-text">Tahun Pengalaman</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-text">Kenaikan Nilai</div>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons - TOMBOL KENALI GURU FIXED -->
+                <div class="text-center">
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <!-- Tombol "Mulai Belajar" -->
+                        <a href="#booking" class="btn cta-button btn-lg">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Mulai Belajar
+                        </a>
+                        
+                        <!-- TOMBOL "KENALI GURU" YANG PASTI BEKERJA -->
+                        <a href="#teacher" class="btn outline-button btn-lg kenali-guru-btn">
+                            <i class="bi bi-person-video3 me-2"></i>Kenali Guru
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Profile -->
+    <section id="teacher" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Profil Pengajar</h2>
+                <p class="text-muted">Kenali lebih dekat dengan pengajar spesialis kimia dan biologi</p>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="subject-card">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex p-3 bg-primary bg-opacity-10 rounded-circle mb-3">
+                                <i class="bi bi-person-badge-fill text-primary fs-1"></i>
+                            </div>
+                            <h3>Zulfa Nurfadhilla, S.Pd.</h3>
+                            <p class="text-primary">Spesialis Kimia & Biologi SMA</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <i class="bi bi-mortarboard-fill text-primary me-2"></i>
+                            <strong>S1 Pendidikan Kimia</strong>
+                            <p class="text-muted small mb-2">Universitas Negeri Jakarta (Cum Laude)</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <i class="bi bi-clock-history text-primary me-2"></i>
+                            <strong>5+ Tahun Pengalaman</strong>
+                            <p class="text-muted small mb-2">Mengajar les privat dan sekolah</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <i class="bi bi-award-fill text-warning me-2"></i>
+                            <strong>Guru Berprestasi</strong>
+                            <p class="text-muted small mb-2">Juara 1 Inovasi Pembelajaran 2023</p>
+                        </div>
+                        
+                        <div>
+                            <i class="bi bi-star-fill text-warning me-2"></i>
+                            <strong>4.9/5 Rating</strong>
+                            <p class="text-muted small">Dari 200+ review siswa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <h3 class="mb-3">Mengapa Memilih Saya?</h3>
+                    <p class="mb-4">
+                        Sebagai lulusan terbaik Universitas Negeri Jakarta, saya telah mendedikasikan karir untuk membantu siswa memahami dan mencintai ilmu kimia dan biologi melalui metode pengajaran yang kreatif dan efektif.
+                    </p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-2">
+                                        <i class="bi bi-journal-text text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Modul Eksklusif</h6>
+                                    <p class="text-muted small mb-0">Materi yang saya susun sendiri berdasarkan pengalaman mengajar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-success bg-opacity-10 rounded-circle p-2">
+                                        <i class="bi bi-graph-up-arrow text-success"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Hasil Terbukti</h6>
+                                    <p class="text-muted small mb-0">95% siswa mengalami peningkatan nilai dalam 1 bulan</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-warning bg-opacity-10 rounded-circle p-2">
+                                        <i class="bi bi-heart-fill text-warning"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Passion Mengajar</h6>
+                                    <p class="text-muted small mb-0">Membuat kimia dan biologi menjadi pelajaran yang disukai</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-info bg-opacity-10 rounded-circle p-2">
+                                        <i class="bi bi-people-fill text-info"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Fokus Individu</h6>
+                                    <p class="text-muted small mb-0">Memahami karakter dan gaya belajar setiap siswa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects -->
+    <section id="subjects" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Spesialisasi Mata Pelajaran</h2>
+                <p class="text-muted">Kurikulum lengkap yang saya susun khusus untuk semua tingkatan SMA</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="subject-card">
+                        <h3 class="text-center mb-4">
+                            <i class="bi bi-flask text-primary me-2"></i>Kimia SMA
+                        </h3>
+                        
+                        <!-- Chemistry Animation -->
+                        <div class="chemistry-container" style="height: 140px; margin: 1rem auto 2rem;">
+                            <div class="beaker-animation" style="width: 80px; height: 120px;">
+                                <div class="beaker" style="width: 50px; height: 100px;">
+                                    <div class="beaker-liquid"></div>
+                                    <div class="bubbles">
+                                        <div class="bubble"></div>
+                                        <div class="bubble"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="molecule-animation" style="width: 100px; height: 100px;">
+                                <div class="molecule">
+                                    <div class="atom atom-1" style="width: 20px; height: 20px;"></div>
+                                    <div class="atom atom-2" style="width: 16px; height: 16px;"></div>
+                                    <div class="atom atom-3" style="width: 14px; height: 14px;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="testtube-animation" style="width: 70px; height: 120px;">
+                                <div class="test-tube" style="width: 35px; height: 80px;">
+                                    <div class="chemical-reaction"></div>
+                                    <div class="reaction-bubbles">
+                                        <div class="reaction-bubble"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted text-center mb-4">Belajar kimia menjadi lebih mudah dengan pendekatan visual dan praktis yang saya kembangkan selama bertahun-tahun mengajar.</p>
+                        
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Stoikiometri
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Asam Basa
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Termokimia
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Elektrokimia
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Kimia Organik
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Laju Reaksi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="subject-card">
+                        <h3 class="text-center mb-4">
+                            <i class="bi bi-droplet text-success me-2"></i>Biologi SMA
+                        </h3>
+                        
+                        <!-- Biology Animation -->
+                        <div class="biology-container" style="height: 140px; margin: 1rem auto 2rem;">
+                            <div class="dna-animation" style="width: 80px; height: 100px;">
+                                <div class="dna-strand">
+                                    <div class="dna-node"></div>
+                                    <div class="dna-node"></div>
+                                    <div class="dna-node"></div>
+                                    <div class="dna-node"></div>
+                                    <div class="dna-connector"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="cell-animation" style="width: 80px; height: 80px;">
+                                <div class="cell"></div>
+                                <div class="nucleus"></div>
+                            </div>
+                            
+                            <div class="plant-animation" style="width: 70px; height: 120px;">
+                                <div class="plant-stem"></div>
+                                <div class="plant-leaf leaf-1"></div>
+                                <div class="plant-leaf leaf-2"></div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted text-center mb-4">Temukan keajaiban biologi melalui eksplorasi visual dan analogi kehidupan sehari-hari yang membuat konsep kompleks menjadi mudah dipahami.</p>
+                        
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Sel & Jaringan
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Sistem Organ
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Genetika
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Evolusi
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Ekologi
+                            </div>
+                            <div class="col-6 mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i> Bioteknologi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pilih Paket Belajar</h2>
+                <p class="text-muted">Investasi terbaik untuk kesuksesan akademik Anda</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="subject-card">
+                        <div class="text-center mb-4">
+                            <h4 class="fw-bold">Paket Dasar</h4>
+                            <div class="display-5 fw-bold text-primary mb-2">Rp50<span class="fs-4">k</span></div>
+                            <p class="text-muted">per pertemuan</p>
+                        </div>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                1 Jam belajar privat
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Materi dasar
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Konsultasi via chat
+                            </li>
+                            <li class="mb-3 text-muted">
+                                <i class="bi bi-x-circle me-2"></i>
+                                Video rekaman
+                            </li>
+                            <li class="mb-3 text-muted">
+                                <i class="bi bi-x-circle me-2"></i>
+                                Latihan soal ekstra
+                            </li>
+                        </ul>
+                        
+                        <button class="btn btn-outline-primary w-100" onclick="selectPackage('Paket Dasar')">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="subject-card border-primary border-2">
+                        <div class="text-center mb-4">
+                            <span class="badge bg-warning mb-3">TERPOPULER</span>
+                            <h4 class="fw-bold">Paket Premium</h4>
+                            <div class="display-5 fw-bold text-primary mb-2">Rp75<span class="fs-4">k</span></div>
+                            <p class="text-muted">per pertemuan</p>
+                        </div>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                1.5 Jam belajar intensif
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Materi lengkap + modul
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Video rekaman akses 7 hari
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Latihan soal & pembahasan
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Konsultasi 24/7 via WhatsApp
+                            </li>
+                        </ul>
+                        
+                        <button class="btn btn-primary w-100" onclick="selectPackage('Paket Premium')">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="subject-card">
+                        <div class="text-center mb-4">
+                            <h4 class="fw-bold">Paket Ultimate</h4>
+                            <div class="display-5 fw-bold text-primary mb-2">Rp100<span class="fs-4">k</span></div>
+                            <p class="text-muted">per pertemuan</p>
+                        </div>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                2 Jam belajar super intensif
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Semua fitur Premium
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Bank soal lengkap + tryout
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Video rekaman akses 30 hari
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Konsultasi privat tambahan
+                            </li>
+                        </ul>
+                        
+                        <button class="btn btn-outline-primary w-100" onclick="selectPackage('Paket Ultimate')">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Siswa Saya?</h2>
+                <p class="text-muted">Testimoni dari siswa yang telah bergabung dalam bimbingan privat saya</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="subject-card h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle p-2 me-3">
+                                R
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Rina Sari</h5>
+                                <small class="text-muted">Siswa Kelas 12 IPA</small>
+                            </div>
+                        </div>
+                        <p class="mb-3">
+                            "Bu Zulfa membuat kimia yang tadinya menakutkan jadi menyenangkan! Penjelasannya sangat detail dan mudah dipahami."
+                        </p>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="subject-card h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success text-white rounded-circle p-2 me-3">
+                                A
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Andi Pratama</h5>
+                                <small class="text-muted">Mahasiswa FK UI</small>
+                            </div>
+                        </div>
+                        <p class="mb-3">
+                            "Berkat bimbingan Bu Zulfa, saya berhasil lolos SBMPTN ke FK UI dengan nilai kimia tertinggi di sekolah."
+                        </p>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="subject-card h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning text-white rounded-circle p-2 me-3">
+                                S
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Sarah Melati</h5>
+                                <small class="text-muted">Orang Tua Siswa</small>
+                            </div>
+                        </div>
+                        <p class="mb-3">
+                            "Anak saya yang dulunya benci biologi sekarang malah juara kelas. Bu Zulfa sangat sabar dan efektif!"
+                        </p>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="py-5 bg-primary bg-opacity-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="subject-card">
+                        <div class="text-center mb-4">
+                            <h2 class="mb-3">Daftar Les Privat</h2>
+                            <p class="text-muted">Isi form berikut dan saya akan menghubungi Anda dalam 1x24 jam</p>
+                        </div>
+                        
+                        <form id="registrationForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Nama Lengkap *</label>
+                                    <input type="text" class="form-control" placeholder="Nama lengkap" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">WhatsApp *</label>
+                                    <input type="tel" class="form-control" placeholder="0812-3456-7890" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Email</label>
+                                    <input type="email" class="form-control" placeholder="email@contoh.com">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Kelas *</label>
+                                    <select class="form-select" required>
+                                        <option value="">Pilih kelas</option>
+                                        <option>10 SMA</option>
+                                        <option>11 SMA</option>
+                                        <option>12 SMA</option>
+                                        <option>Alumni/PTN</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Mata Pelajaran *</label>
+                                    <select class="form-select" required>
+                                        <option value="">Pilih pelajaran</option>
+                                        <option>Kimia</option>
+                                        <option>Biologi</option>
+                                        <option>Kedua-duanya</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Paket Les *</label>
+                                    <div class="form-control" id="selectedPackageDisplay">
+                                        <span class="text-muted">Pilih paket di atas</span>
+                                    </div>
+                                </div>
+                                <div class="col-12 mb-4">
+                                    <label class="form-label fw-bold">Tujuan Belajar *</label>
+                                    <textarea class="form-control" rows="3" placeholder="Contoh: Persiapan UTBK, remedial ujian, dll." required></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info mb-4">
+                                <i class="bi bi-info-circle me-2"></i>
+                                Setelah mengisi form, Anda akan saya hubungi via WhatsApp untuk konfirmasi.
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-4">
+                                    <i class="bi bi-send-check me-2"></i>Kirim Pendaftaran
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-mortarboard-fill me-2"></i>ChemBio<span style="color: #4cc9f0;">Mastery</span>
+                    </h5>
+                    <p class="text-light mb-3 small">
+                        Bimbingan privat kimia dan biologi dengan pendekatan personal dan metode pembelajaran terkini.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="https://wa.me/6281234567890" class="text-light" target="_blank">
+                            <i class="bi bi-whatsapp fs-5"></i>
+                        </a>
+                        <a href="#" class="text-light">
+                            <i class="bi bi-instagram fs-5"></i>
+                        </a>
+                        <a href="#" class="text-light">
+                            <i class="bi bi-envelope fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Navigasi</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-light text-decoration-none small">Beranda</a></li>
+                        <li class="mb-2"><a href="#teacher" class="text-light text-decoration-none small">Profil Guru</a></li>
+                        <li class="mb-2"><a href="#subjects" class="text-light text-decoration-none small">Mata Pelajaran</a></li>
+                        <li class="mb-2"><a href="#pricing" class="text-light text-decoration-none small">Paket Les</a></li>
+                        <li class="mb-2"><a href="#testimonials" class="text-light text-decoration-none small">Testimoni</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Kontak Saya</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-whatsapp me-2"></i>
+                            <span class="small">0812-3456-7890</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope me-2"></i>
+                            <span class="small">zulfa.nurfadhilla@example.com</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            <span class="small">Jakarta Selatan & Online</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Jam Konsultasi</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2 d-flex justify-content-between">
+                            <span class="small">Senin - Jumat</span>
+                            <span class="text-light small">08:00-21:00</span>
+                        </li>
+                        <li class="mb-2 d-flex justify-content-between">
+                            <span class="small">Sabtu</span>
+                            <span class="text-light small">09:00-18:00</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span class="small">Minggu</span>
+                            <span class="text-light small">10:00-16:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="bg-light my-4">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light small">
+                        &copy; 2025 ChemBio Mastery - Zulfa Nurfadhilla, S.Pd.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-light small">
+                        Platform Bimbingan Belajar Kimia & Biologi
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // **SOLUSI SMOOTH SCROLL SEDERHANA DAN PASTI BEKERJA**
+        
+        // 1. CSS sudah menangani smooth scroll dengan: html { scroll-behavior: smooth; }
+        //    Ini membuat SEMUA scroll anchor link otomatis smooth
+        
+        // 2. Fungsi khusus untuk tombol "Kenali Guru" dengan animasi tambahan
+        function scrollToTeacher() {
+            const teacherSection = document.getElementById('teacher');
+            if (teacherSection) {
+                // Tambahkan class highlight untuk efek visual
+                teacherSection.classList.add('teacher-highlight');
+                
+                // Hapus highlight setelah animasi selesai
+                setTimeout(() => {
+                    teacherSection.classList.remove('teacher-highlight');
+                }, 2000);
+                
+                // Update navbar active state
+                updateActiveNavLink('teacher');
+            }
+        }
+        
+        // 3. Event listener khusus untuk tombol "Kenali Guru"
+        document.querySelectorAll('.kenali-guru-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Beri delay kecil untuk memastikan smooth scroll bekerja
+                setTimeout(() => {
+                    scrollToTeacher();
+                }, 100);
+            });
+        });
+        
+        // 4. Update active nav link
+        function updateActiveNavLink(activeId) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${activeId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // 5. Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 0';
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '0.8rem 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // 6. Fungsi yang sudah ada untuk package selection
+        let selectedPackage = '';
+        
+        function selectPackage(packageName) {
+            selectedPackage = packageName;
+            const display = document.getElementById('selectedPackageDisplay');
+            display.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">${packageName}</span>
+                    <span class="badge bg-primary">Terpilih</span>
+                </div>
+            `;
+            display.classList.add('border', 'border-primary');
+        }
+        
+        // 7. Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedPackage) {
+                alert('Silakan pilih paket terlebih dahulu!');
+                return;
+            }
+            
+            // Get form values
+            const name = this.querySelector('input[type="text"]').value;
+            const phone = this.querySelector('input[type="tel"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const grade = this.querySelector('select').value;
+            const subject = this.querySelectorAll('select')[1].value;
+            const goals = this.querySelector('textarea').value;
+            
+            // Create WhatsApp message
+            const message = `Halo Bu Zulfa, saya ${name} ingin mendaftar les privat:
+            
+📋 Data Pendaftaran:
+• Nama: ${name}
+• WhatsApp: ${phone}
+• Email: ${email || 'Tidak diisi'}
+• Kelas: ${grade}
+• Mata Pelajaran: ${subject}
+• Paket: ${selectedPackage}
+• Tujuan: ${goals}
+
+Saya mendaftar via website ChemBio Mastery. Terima kasih!`;
+            
+            // Encode for WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/6281234567890?text=${encodedMessage}`;
+            
+            // Show confirmation
+            if (confirm('Kirim pendaftaran ke WhatsApp?\nKlik OK untuk lanjut.')) {
+                window.open(whatsappUrl, '_blank');
+                
+                // Reset form
+                this.reset();
+                document.getElementById('selectedPackageDisplay').innerHTML = '<span class="text-muted">Pilih paket di atas</span>';
+                document.getElementById('selectedPackageDisplay').classList.remove('border', 'border-primary');
+                selectedPackage = '';
+                
+                // Show success message
+                alert('Pendaftaran berhasil! Saya akan menghubungi Anda via WhatsApp.');
+            }
+        });
+        
+        console.log("Website loaded successfully! Tombol 'Kenali Guru' siap digunakan.");
+    </script>
+</body>
+</html>
